@@ -1,0 +1,149 @@
+/* Salt & Cinder — a lantern-lit harbor table: deep teal felt, ember-gold trim. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background:
+    radial-gradient(1100px 520px at 50% -10%, #1d5a6e 0%, transparent 60%),
+    radial-gradient(800px 500px at 85% 110%, #5e2a10 0%, transparent 55%),
+    linear-gradient(160deg, #0a2e3d, #071a26 55%, #0d1420);
+  color: #f3e9d2;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+#app { max-width: 1280px; margin: 0 auto; padding: 6px 18px 8px; }
+/* The whole table, hand included, fits a 720px-tall desktop window. */
+.table { zoom: 0.79; }
+
+/* ---------- HUD and side bars ---------- */
+.hud { display: flex; align-items: center; gap: 22px; padding: 4px 2px 8px; }
+.brand { font-size: 22px; letter-spacing: 4px; color: #ffd94d; text-shadow: 0 2px 14px #ff7a3c66; }
+.round-label { font-size: 17px; color: #bfe3f2; }
+.energy { margin-left: auto; font-size: 17px; color: #ffd94d; letter-spacing: 2px; }
+.ghost-btn {
+  background: #ffffff14; color: #f3e9d2; border: 1px solid #f3e9d255;
+  border-radius: 999px; padding: 5px 14px; font-family: inherit; cursor: pointer;
+}
+.side-bar { display: flex; align-items: center; gap: 18px; padding: 5px 2px; }
+.life { display: flex; align-items: center; gap: 10px; font-size: 17px; }
+.life-label { font-weight: bold; }
+.life-track { width: 190px; height: 13px; border-radius: 7px; background: #00000066; border: 1px solid #ffffff33; overflow: hidden; }
+.life-fill { height: 100%; background: linear-gradient(90deg, #ff5a4d, #ffb03a); transition: width .5s; }
+.life.you .life-fill { background: linear-gradient(90deg, #39b6ff, #57d977); }
+.life-num { color: #ffb3a7; font-weight: bold; }
+.life.you .life-num { color: #a7e8c0; }
+.shield-num { color: #9fd8ff; }
+.banner-num { color: #ffd94d; }
+.deck-count { color: #9fc6d8; font-size: 14px; }
+.intent {
+  text-align: center; font-style: italic; color: #ffe9b0; font-size: 16px;
+  background: #ffd94d14; border: 1px solid #ffd94d33; border-radius: 10px; padding: 5px 12px; margin: 4px 0 8px;
+}
+.foe-hand { display: flex; gap: 5px; margin-left: auto; }
+.end-btn {
+  margin-left: auto; font-family: inherit; font-size: 18px; font-weight: bold; cursor: pointer;
+  color: #2a1602; background: linear-gradient(180deg, #ffe08a, #ffb03a);
+  border: 2px solid #fff2c4; border-radius: 999px; padding: 9px 26px;
+  box-shadow: 0 4px 18px #ffb03a55;
+}
+.end-btn:disabled { opacity: .55; cursor: wait; }
+
+/* ---------- Lanes ---------- */
+.lanes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.lane {
+  border-radius: 16px; padding: 7px 12px 8px; min-height: 262px;
+  background: linear-gradient(180deg, var(--sky), #00000055 130%);
+  border: 1px solid #ffffff2e; box-shadow: inset 0 0 40px #00000055;
+}
+.lane.targetable { outline: 2px dashed #ffd94d; outline-offset: -6px; cursor: pointer; }
+.lane-head { display: flex; justify-content: space-between; align-items: baseline; }
+.lane-name { font-size: 21px; letter-spacing: 2px; text-transform: uppercase; }
+.lane-score { font-size: 24px; font-weight: bold; color: #f3e9d2; }
+.lane-score.winning { color: #7dff9a; }
+.lane-score.losing { color: #ff8a7a; }
+.lane-note { font-size: 12.5px; color: #cfe8f2; font-style: italic; margin: 1px 0 5px; }
+.lane-row { display: flex; gap: 8px; min-height: 104px; align-items: flex-start; }
+.lane-vs { text-align: center; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #ffe9b0; padding: 3px 0; }
+.lane-empty {
+  flex: 1; border: 1.5px dashed #ffffff38; border-radius: 12px; min-height: 100px;
+  display: flex; align-items: center; justify-content: center; color: #cfe8f2aa; font-style: italic; font-size: 14px;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  position: relative; width: 122px; min-height: 162px; border-radius: 13px; padding: 8px 10px 26px;
+  background: linear-gradient(165deg, #fff8e8, #f0dfba 70%, #e2cb96);
+  color: #2c1e08; border: 3px solid var(--hue);
+  box-shadow: 0 8px 20px #00000088, inset 0 0 0 2px #ffffff88;
+  transition: transform .16s, box-shadow .16s; flex: none;
+}
+.card.small { width: 112px; min-height: 126px; padding: 6px 8px 22px; border-width: 2.5px; }
+.card-top { display: flex; justify-content: space-between; align-items: center; }
+.cost {
+  width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #fff3b0, #ffb03a 65%, #b96a00);
+  color: #3a1e00; font-weight: bold; font-size: 18px; border: 2px solid #fff8e8;
+  box-shadow: 0 2px 8px #00000066;
+}
+.card.small .cost { width: 25px; height: 25px; font-size: 15px; }
+.suit-glyph { color: var(--deep); font-size: 20px; }
+.card-art {
+  height: 40px; margin: 5px 0; border-radius: 9px; display: grid; place-items: center;
+  font-size: 32px; color: #fff8e8; text-shadow: 0 3px 10px #00000088;
+  background:
+    radial-gradient(70px 40px at 50% 20%, #ffffff55, transparent 70%),
+    linear-gradient(160deg, var(--hue), var(--deep));
+}
+.card.small .card-art { height: 30px; font-size: 24px; }
+.card-name { font-weight: bold; font-size: 16px; line-height: 1.1; }
+.card.small .card-name { font-size: 13.5px; }
+.card-suit { font-size: 11.5px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--deep); margin: 2px 0; }
+.card-text { font-size: 12.5px; line-height: 1.25; color: #4a3410; }
+.card.small .card-text { font-size: 11px; }
+.power {
+  position: absolute; right: 7px; bottom: 6px; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 20px; font-weight: bold; color: #fff;
+  background: radial-gradient(circle at 35% 30%, var(--hue), var(--deep) 75%);
+  border: 2px solid #fff8e8; box-shadow: 0 2px 8px #00000077;
+}
+.card.small .power { width: 28px; height: 28px; font-size: 16px; }
+.card.back {
+  background: repeating-linear-gradient(45deg, #123a5e 0 10px, #0d2c48 10px 20px);
+  border-color: #ffd94d; display: grid; place-items: center; min-height: 52px; width: 44px; padding: 2px;
+}
+.back-mark { color: #ffd94d; font-size: 17px; letter-spacing: 2px; }
+
+/* ---------- Hand, log, hints ---------- */
+.hand { display: flex; gap: 12px; justify-content: center; padding: 4px 0 0; min-height: 172px; }
+.hand .card { cursor: pointer; }
+.hand .card:hover { transform: translateY(-14px) rotate(-1deg); }
+.hand .card.selected { transform: translateY(-22px); box-shadow: 0 16px 34px #ffd94d66; outline: 3px solid #ffd94d; }
+.hand .card.unaffordable { filter: grayscale(.65) brightness(.75); }
+.log { text-align: center; padding: 4px 0 0; min-height: 38px; }
+.log-line { color: #d9f2ff; font-size: 15.5px; }
+.log-line:first-child { color: #ffe9b0; font-weight: bold; }
+.hint { text-align: center; color: #9fc6d8; font-size: 13.5px; padding-top: 6px; }
+
+/* ---------- Title and end screens ---------- */
+.title-screen, .over-screen { text-align: center; padding: 54px 30px; }
+.title-kicker { letter-spacing: 6px; color: #9fd8ff; font-size: 16px; }
+.title-name, .over-name {
+  font-size: 92px; letter-spacing: 6px; margin: 14px 0;
+  color: #ffd94d; text-shadow: 0 4px 0 #7a2408, 0 10px 44px #ff7a3c88;
+}
+.over-screen.lost .over-name { color: #9fd8ff; text-shadow: 0 4px 0 #0a3d66, 0 10px 44px #39b6ff77; }
+.title-sub { max-width: 820px; margin: 0 auto; font-size: 20px; line-height: 1.5; color: #e8f4fa; }
+.title-suits { display: flex; gap: 16px; justify-content: center; margin: 30px 0 8px; }
+.suit-chip {
+  display: flex; align-items: center; gap: 9px; font-size: 19px; padding: 9px 22px;
+  border: 2px solid var(--hue); border-radius: 999px; background: #00000044;
+}
+.suit-chip-glyph { color: var(--hue); font-size: 24px; }
+.title-rules { margin: 24px auto; font-size: 17.5px; line-height: 1.9; color: #ffe9b0; }
+.over-stats { margin: 28px auto; font-size: 21px; line-height: 1.9; color: #ffe9b0; }
+.start-btn {
+  font-family: inherit; font-size: 23px; font-weight: bold; cursor: pointer; margin-top: 16px;
+  color: #2a1602; background: linear-gradient(180deg, #ffe08a, #ffb03a);
+  border: 2px solid #fff2c4; border-radius: 999px; padding: 15px 44px;
+  box-shadow: 0 8px 30px #ffb03a66;
+}
+.start-btn:hover { transform: translateY(-2px); }
